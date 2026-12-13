@@ -3,7 +3,7 @@
  * Plugin Name:       Velo Consent
  * Plugin URI:        https://veloconsent.com/wordpress
  * Description:       Cookie consent banner and Google Consent Mode v2 for WordPress, with WP Consent API integration.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Amplio Data
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VELO_CONSENT_VERSION', '0.1.0' );
+define( 'VELO_CONSENT_VERSION', '0.1.1' );
 define( 'VELO_CONSENT_PLUGIN_FILE', __FILE__ );
 define( 'VELO_CONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VELO_CONSENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

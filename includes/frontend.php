@@ -63,7 +63,6 @@ function velo_consent_build_snippet_attributes() {
 		'src'            => velo_consent_get_cdn_url(),
 		'data-api'       => velo_consent_get_api_url(),
 		'data-velo-site' => $site_id,
-		'async'          => true,
 	);
 }
 

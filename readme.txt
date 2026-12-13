@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, gdpr, consent mode, ccpa
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,11 +23,11 @@ Velo Consent adds a cookie consent banner to your WordPress site and sends Googl
 * **Consent records.** Every choice is logged with a receipt, with a dashboard and CSV export in the Velo console.
 * **Cookie scanning.** Velo scans your site, suggests a category for each cookie and shows which tags load before and after consent.
 * **Your language, your look.** The banner shows in the visitor's language (14 languages), with your own text and colours.
-* **Light.** One small script, loaded async from a global CDN. No database tables, no settings to keep updated in WordPress.
+* **Light.** One small script, loaded from a global CDN. No database tables, no settings to keep updated in WordPress.
 
 = Free plan =
 
-The free plan covers one site and up to 1,500 sessions a month, with Consent Mode v2, regional rules, consent records and a monthly cookie scan. Pro starts at 7 EUR a month for more traffic, unlimited sites, your own logo and no Velo badge. See [pricing](https://veloconsent.com/pricing).
+The free plan covers one site and up to 1,500 sessions a month, with Consent Mode v2, regional rules, consent records and a monthly cookie scan. Pro is 9 EUR a month for 20,000 sessions and three sites, with your own logo, no Velo badge and a weekly automatic scan. Business starts at 29 EUR a month for 100,000 sessions, ten sites and five users. See [pricing](https://veloconsent.com/pricing).
 
 = How it works =
 
@@ -92,6 +92,10 @@ Yes. Clear your page cache and any CDN cache after connecting or disconnecting y
 3. Once connected: the status check confirms the banner script, the WP Consent API bridge and that no other consent plugin is active.
 
 == Changelog ==
+
+= 0.1.1 =
+* Load `velo.js` synchronously at `wp_head` priority 1 so Google Consent Mode v2 defaults always run before any Google tag.
+* Fix WP Consent API bridge readiness so returning visitors' stored consent and opt-out regional defaults sync to `wp_consent_type` and `wp_set_consent()` once Velo resolves the visitor's region.
 
 = 0.1.0 =
 * Initial release.

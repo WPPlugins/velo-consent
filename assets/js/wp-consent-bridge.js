@@ -140,7 +140,7 @@
 		}
 	}
 
-	function syncConsentType(velo) {
+	function syncConsentType(velo, allowUnresolvedRegion) {
 		if (!velo || typeof velo.region !== 'function') {
 			return false;
 		}
@@ -153,6 +153,10 @@
 		if (!reg || (reg.mode !== 'opt_in' && reg.mode !== 'opt_out')) {
 			return false;
 		}
+		var hasResolvedRegion = typeof reg.region === 'string' && reg.region.length > 0;
+		if (!hasResolvedRegion && !allowUnresolvedRegion) {
+			return false;
+		}
 		var nextType = reg.mode === 'opt_out' ? 'optout' : 'optin';
 		if (definedConsentType !== nextType || win.wp_consent_type !== nextType) {
 			win.wp_consent_type = nextType;
@@ -162,11 +166,12 @@
 		return true;
 	}
 
-	function checkVeloReady() {
+	function checkVeloReady(allowUnresolvedRegion) {
 		var velo = win.Velo;
-		if (!syncConsentType(velo)) {
+		if (!velo) {
 			return false;
 		}
+		var typeReady = syncConsentType(velo, !!allowUnresolvedRegion);
 		if (typeof velo.consentState === 'function') {
 			var state = null;
 			try {
@@ -178,13 +183,13 @@
 				syncCategories(state);
 			}
 		}
-		return true;
+		return typeReady;
 	}
 
 	if (typeof win.addEventListener === 'function') {
 		win.addEventListener('velo:consent', function (event) {
 			if (win.Velo) {
-				syncConsentType(win.Velo);
+				syncConsentType(win.Velo, true);
 			}
 			var detail = event && event.detail;
 			if (detail && detail.categories) {
@@ -193,12 +198,12 @@
 		});
 	}
 
-	if (!checkVeloReady() && typeof setInterval === 'function') {
+	if (!checkVeloReady(false) && typeof setInterval === 'function') {
 		var attempts = 0;
 		var maxAttempts = 100;
 		var timer = setInterval(function () {
 			attempts += 1;
-			if (checkVeloReady() || attempts >= maxAttempts) {
+			if (checkVeloReady(attempts >= maxAttempts) || attempts >= maxAttempts) {
 				if (typeof clearInterval === 'function') {
 					clearInterval(timer);
 				}
